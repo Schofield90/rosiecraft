@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#d63384" />
+    <meta property="og:title" content="RosieCraft" />
+    <meta
+      property="og:description"
+      content="Princess Rosie's Magical World of Unicorns, Frozen Ice Palace, Castles, Magic Wands &amp; Co-Op!"
+    />
+    <meta property="og:image" content="https://schofield90.github.io/rosiecraft/icon-512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>RosieCraft</title>
+    <script type="module" crossorigin src="./assets/index-DAvsFbZy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BnloReqs.css">
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="voxel-canvas"></canvas>
+
+      <div id="crosshair" class="hidden" aria-hidden="true">+</div>
+
+      <!-- TITLE SCREEN -->
+      <div id="title-screen" class="title-overlay">
+        <div class="logo-card">
+          <div class="crown-badge">👑✨ PRINCESS ROSIE + CO-OP MAGIC EDITION</div>
+          <h1 class="mc-logo" aria-label="ROSIECRAFT">
+            <span class="logo-main">ROSIECRAFT</span>
+          </h1>
+          <div class="logo-subtitle">UNICORNS • FROZEN PALACE • MAGIC WANDS • VISIT HARVEY</div>
+          <div id="splash-text" class="splash-text">Made for Princess Rosie!</div>
+        </div>
+
+        <div class="title-buttons">
+          <button id="btn-play-main" class="mc-btn mc-btn-pink mc-btn-hero">
+            ▶ PLAY ROSIE'S KINGDOM
+          </button>
+          <div class="mode-quick-row">
+            <button id="btn-play-frozen" class="mc-btn mc-btn-frozen">
+              ❄️ FROZEN ICE PALACE
+            </button>
+            <button id="btn-play-unicorn" class="mc-btn mc-btn-unicorn">
+              🦄 RIDE MAGIC UNICORN!
+            </button>
+            <button id="btn-play-harvey" class="mc-btn mc-btn-gold">
+              🌀 VISIT HARVEY'S PITCH!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- IN-GAME HUD -->
+      <div id="hud" class="hud-layer hidden">
+        <div class="top-bar">
+          <div class="top-left-group">
+            <div id="score-pill" class="score-pill" title="Rosie's Magic Crystals">
+              <span>💎 <strong id="crystal-count">0</strong></span>
+            </div>
+            <button id="btn-coop-pill" class="coop-pill" title="Sibling Wi-Fi Co-Op">
+              👫 <span id="coop-label">Co-Op Ready</span>
+            </button>
+            <button id="btn-portal-switch" class="mc-chip mc-chip-portal">
+              🌀 Harvey's World
+            </button>
+            <div id="warp-bar" class="warp-group">
+              <button class="mc-chip" data-warp="castle">🏰 Castle</button>
+              <button class="mc-chip" data-warp="frozen">❄️ Frozen</button>
+              <button class="mc-chip" data-warp="meadow">🦄 Unicorns</button>
+              <button class="mc-chip" data-warp="obby">☁️ Obby</button>
+            </div>
+          </div>
+
+          <div class="top-right-group">
+            <button id="btn-bunny" class="mc-btn mc-btn-pink top-action-btn" title="Flopsy Your Royal Bunny!">
+              🐰 BUNNY
+            </button>
+            <button id="btn-forge" class="mc-btn mc-btn-gold top-action-btn" title="Smelt Ores into Bars &amp; Craft!">
+              ⚒️ FORGE (<span id="bar-count">0</span>)
+            </button>
+            <button id="btn-hunt-toggle" class="mc-btn mc-btn-frozen top-action-btn">
+              💎 HUNT!
+            </button>
+            <button id="btn-slimes-toggle" class="mc-btn mc-btn-unicorn top-action-btn">
+              👾 SLIMES!
+            </button>
+            <button id="btn-royal-sets" class="mc-btn mc-btn-pink top-icon-btn" title="Magic Sets">
+              👑
+            </button>
+            <button id="btn-stickers" class="mc-btn mc-btn-gold top-icon-btn" title="Rosie's Stickers">
+              💖 <span id="sticker-count">0</span>
+            </button>
+            <button id="btn-camera" class="mc-btn top-icon-btn" title="Princess Rosie View">
+              🎥
+            </button>
+            <button id="btn-fullscreen" class="mc-btn top-icon-btn" title="Fullscreen">
+              ⛶
+            </button>
+            <button id="btn-settings" class="mc-btn top-icon-btn" title="Menu &amp; Worlds">
+              ⚙️
+            </button>
+          </div>
+        </div>
+
+        <div id="banner-toast" class="banner-toast hidden"></div>
+
+        <div id="hunt-hud" class="hunt-hud hidden">
+          <span id="hunt-hud-text">💎 FIND THE GLOWING CRYSTALS: 0/5</span>
+          <button id="btn-hunt-stop" class="mc-chip mc-chip-stop">✕ Stop</button>
+        </div>
+
+        <div id="slime-hud" class="slime-hud hidden">
+          <span id="slime-hud-text">👾 FREEZE OR POP SLIMES: 8 LEFT!</span>
+          <button id="btn-slime-stop" class="mc-chip mc-chip-stop">✕ Stop</button>
+        </div>
+
+        <div id="royal-guide-bar" class="royal-guide-bar hidden">
+          <span id="royal-guide-label">👑 Tiara Build: 0/13</span>
+          <button id="btn-royal-snap" class="mc-btn mc-btn-pink lego-snap-btn">
+            ✨ MAGIC SNAP!
+          </button>
+          <button id="btn-royal-cancel" class="mc-chip">✕</button>
+        </div>
+
+        <!-- 4-SLOT MAGIC WAND & SUPERPOWER BELT -->
+        <div id="power-belt" class="power-belt"></div>
+
+        <div id="block-toast" class="block-toast">Pink Castle Bricks</div>
+
+        <!-- LEFT THUMB D-PAD -->
+        <div id="left-dpad" class="dpad-zone">
+          <button class="dpad-btn dpad-up" data-dir="up" aria-label="Forward">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left" aria-label="Left">◀</button>
+          <div class="dpad-center">💖</div>
+          <button class="dpad-btn dpad-right" data-dir="right" aria-label="Right">▶</button>
+          <button class="dpad-btn dpad-down" data-dir="down" aria-label="Backward">▼</button>
+        </div>
+
+        <!-- RIGHT THUMB LOOK DRAG -->
+        <div id="look-zone" class="look-zone"></div>
+
+        <!-- RIGHT THUMB 5-YEAR-OLD MAGIC ACTION BUTTONS -->
+        <div class="action-pad">
+          <div class="action-row">
+            <button id="btn-magic" class="action-btn action-magic">
+              <span id="power-fire-icon" class="act-icon">🪄</span>
+              <span id="power-fire-lbl" class="act-lbl">WAND!</span>
+            </button>
+            <button id="btn-break" class="action-btn action-break">
+              <span class="act-icon">⛏️</span>
+              <span class="act-lbl">BREAK</span>
+            </button>
+            <button id="btn-build" class="action-btn action-build">
+              <span class="act-icon">➕</span>
+              <span class="act-lbl">BUILD</span>
+            </button>
+          </div>
+          <div class="action-row">
+            <button id="btn-unicorn" class="action-btn action-unicorn">
+              <span class="act-icon">🦄</span>
+              <span class="act-lbl">UNICORN!</span>
+            </button>
+            <button id="btn-fly" class="action-btn action-fly">
+              <span class="act-icon">🪽</span>
+              <span class="act-lbl">FLY</span>
+            </button>
+            <button id="btn-down" class="action-btn action-down hidden">
+              <span class="act-icon">▼</span>
+              <span class="act-lbl">DOWN</span>
+            </button>
+            <button id="btn-jump" class="action-btn action-jump">
+              <span class="act-icon">▲</span>
+              <span class="act-lbl">JUMP</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 9-SLOT HOTBAR -->
+        <div class="hotbar-wrap">
+          <div id="hotbar-slots" class="hotbar-slots"></div>
+          <button id="btn-inventory" class="hotbar-more" aria-label="Open All Blocks">
+            ⋯
+          </button>
+        </div>
+      </div>
+
+      <!-- PRINCESS BLOCK BACKPACK MODAL -->
+      <div id="modal-inventory" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>👑 ROSIE'S MAGIC BLOCK TREASURE BOX</h2>
+            <button class="mc-close" data-close="modal-inventory">✕</button>
+          </div>
+          <div class="cat-tabs">
+            <button class="mc-tab active" data-cat="castle">🏰 Castle</button>
+            <button class="mc-tab" data-cat="frozen">❄️ Frozen</button>
+            <button class="mc-tab" data-cat="rainbow">🌈 Rainbow</button>
+            <button class="mc-tab" data-cat="nature">🌸 Garden</button>
+            <button class="mc-tab" data-cat="action">🧨 Action</button>
+            <button class="mc-tab" data-cat="lego">🧱 LEGO</button>
+            <button class="mc-tab" data-cat="football">⚽ Harvey Pitch</button>
+          </div>
+          <div id="inventory-grid" class="inventory-grid"></div>
+        </div>
+      </div>
+
+      <!-- GUIDED ROYAL & FROZEN MAGIC SETS MODAL -->
+      <div id="modal-sets" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>✨ PRINCESS ROSIE'S MAGIC BUILD SETS</h2>
+            <button class="mc-close" data-close="modal-sets">✕</button>
+          </div>
+          <div id="royal-sets-grid" class="cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- ROSIE'S STICKER BOOK MODAL -->
+      <div id="modal-stickers" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>💖 PRINCESS ROSIE'S ROYAL STICKER BOOK</h2>
+            <button class="mc-close" data-close="modal-stickers">✕</button>
+          </div>
+          <div id="stickers-grid" class="trophies-grid"></div>
+        </div>
+      </div>
+
+      <!-- ROYAL SMELTING FURNACE & CRAFTING FORGE MODAL -->
+      <div id="modal-forge" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>⚒️ ROYAL FURNACE &amp; BAR CRAFTING FORGE</h2>
+            <button class="mc-close" data-close="modal-forge">✕</button>
+          </div>
+          <div id="forge-body"></div>
+        </div>
+      </div>
+
+      <!-- FAMILY CO-OP (ROSIE + HARVEY + DADDY) MODAL -->
+      <div id="modal-coop" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>👫 FAMILY CO-OP: ROSIE, HARVEY &amp; DADDY</h2>
+            <button class="mc-close" data-close="modal-coop">✕</button>
+          </div>
+          <div id="coop-modal-body"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS & WORLDS MODAL -->
+      <div id="modal-settings" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>⚙️ KINGDOM MENU &amp; WORLDS</h2>
+            <button class="mc-close" data-close="modal-settings">✕</button>
+          </div>
+          <div class="settings-body">
+            <div class="settings-toggles">
+              <button id="tog-sound" class="mc-btn">🔊 Sound: ON</button>
+              <button id="tog-music" class="mc-btn">🎵 Music: ON</button>
+              <button id="tog-voice" class="mc-btn">🗣️ Voice: ON</button>
+              <button id="tog-snow" class="mc-btn">❄️ Snowflakes: ON</button>
+              <button id="tog-icewalk" class="mc-btn">👣 Elsa Ice-Walk: OFF</button>
+              <button id="tog-aurora" class="mc-btn">🌌 Sky: SUNNY FAIRY</button>
+            </div>
+            <hr class="mc-divider" />
+            <div class="world-slots-row">
+              <button class="mc-btn mc-btn-pink" data-slot="rosie">🏰 Rosie's Kingdom</button>
+              <button class="mc-btn mc-btn-gold" data-slot="harvey">⚽ Harvey's World</button>
+              <button class="mc-btn mc-btn-frozen" data-slot="frozen">❄️ Frozen Ice World</button>
+            </div>
+            <div class="settings-footer">
+              <button id="btn-home-title" class="mc-btn">🏠 Title Screen</button>
+              <button id="btn-reset-world" class="mc-btn mc-btn-danger">
+                🔄 Hold 2s to Reset Kingdom
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

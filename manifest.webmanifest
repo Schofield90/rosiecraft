@@ -1,0 +1,22 @@
+{
+  "name": "RosieCraft - Unicorns, Frozen Palace & Princess Castle",
+  "short_name": "RosieCraft",
+  "description": "Princess Rosie's Magical Minecraft Kingdom",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#7c2ae8",
+  "theme_color": "#d63384",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
