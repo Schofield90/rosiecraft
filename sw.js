@@ -1,6 +1,6 @@
 const prefix='rosiecraft-family-';
-const cacheId=prefix+'a3d14b5257ea35';
-const files=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./favicon.ico","./assets/game-a3d14b5257ea35.js","./assets/game-a3d14b5257ea35.css"];
+const cacheId=prefix+'7d0a7108f8852e';
+const files=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./favicon.ico","./assets/game-7d0a7108f8852e.js","./assets/game-7d0a7108f8852e.css"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(cacheId);
   await c.addAll(files.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})));

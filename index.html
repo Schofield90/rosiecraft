@@ -20,7 +20,7 @@
     <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>RosieCraft</title>
-  <link rel="stylesheet" href="./assets/game-a3d14b5257ea35.css"></head>
+  <link rel="stylesheet" href="./assets/game-7d0a7108f8852e.css"></head>
   <body>
     <div id="game-root">
       <canvas id="voxel-canvas"></canvas>
@@ -78,10 +78,11 @@
           </div>
 
           <div class="top-right-group">
+            <button id="btn-lava-toggle" class="mc-btn mc-btn-lava top-action-btn">🔥 LAVA!</button>
             <button id="btn-bunny" class="mc-btn mc-btn-pink top-action-btn" title="Flopsy Your Royal Bunny!">
               🐰 BUNNY
             </button>
-            <button id="btn-forge" class="mc-btn mc-btn-gold top-action-btn" title="Smelt Ores into Bars &amp; Craft!">
+            <button id="btn-forge" class="mc-btn mc-btn-gold top-action-btn" title="Collected materials and bars · Craft and equip gear">
               ⚒️ FORGE (<span id="bar-count">0</span>)
             </button>
             <button id="btn-hunt-toggle" class="mc-btn mc-btn-frozen top-action-btn">
@@ -110,6 +111,10 @@
 
         <div id="banner-toast" class="banner-toast hidden"></div>
 
+        <div id="lava-hud" class="lava-hud hidden">
+          <span id="lava-hud-text"></span>
+          <button id="btn-lava-stop" class="mc-chip mc-chip-stop">✕ Stop</button>
+        </div>
         <div id="hunt-hud" class="hunt-hud hidden">
           <span id="hunt-hud-text">💎 FIND THE GLOWING CRYSTALS: 0/5</span>
           <button id="btn-hunt-stop" class="mc-chip mc-chip-stop">✕ Stop</button>
@@ -153,8 +158,8 @@
               <span id="power-fire-lbl" class="act-lbl">WAND!</span>
             </button>
             <button id="btn-break" class="action-btn action-break">
-              <span class="act-icon">⛏️</span>
-              <span class="act-lbl">BREAK</span>
+              <span id="break-btn-icon" class="act-icon">⛏️</span>
+              <span id="break-btn-lbl" class="act-lbl">BREAK</span>
             </button>
             <button id="btn-build" class="action-btn action-build">
               <span class="act-icon">➕</span>
@@ -236,7 +241,7 @@
       <div id="modal-forge" class="mc-modal hidden">
         <div class="mc-panel">
           <div class="mc-panel-header">
-            <h2>⚒️ ROYAL FURNACE &amp; BAR CRAFTING FORGE</h2>
+            <h2>⚒️ THE FORGE</h2>
             <button class="mc-close" data-close="modal-forge">✕</button>
           </div>
           <div id="forge-body"></div>
@@ -287,6 +292,6 @@
         </div>
       </div>
     </div>
-    <script type="module" src="./assets/game-a3d14b5257ea35.js"></script>
+    <script type="module" src="./assets/game-7d0a7108f8852e.js"></script>
   </body>
 </html>
